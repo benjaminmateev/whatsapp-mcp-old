@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "jobId": "16b2d649-492c-4054-ab0e-eb5795d1d92a",
+  "sessionId": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+  "scopeKey": "a3d9d6db7a620330ab29c8b8ae890ca39c1a737f41a131412eb657ec2384c8d6",
+  "revision": 41,
+  "createdAt": "2026-09-12T20:24:57.005Z",
+  "updatedAt": "2026-09-12T20:24:58.225Z",
+  "producerGraceExpiresAt": "2026-09-12T20:25:27.006Z",
+  "bestEffortDeadlineAt": "2026-09-12T20:26:18.006Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "e95f7fed4e5301e8082908a467add55b6b90ce94d6f939fc81a195e93fe26701",
+      "payloadDigest": "e95f7fed4e5301e8082908a467add55b6b90ce94d6f939fc81a195e93fe26701",
+      "sealedAt": "2026-09-12T20:24:57.052Z",
+      "sealedBy": "foreground"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-09-12T20:24:57.005Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "febf6dba2f2536433960a07f7cedce72e946b43ced0896570df80f017b8914d2",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {},
+        "foregroundResult": {
+          "removedTransientFiles": 5,
+          "completedAt": "2026-09-12T20:24:57.052Z"
+        }
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-09-12T20:24:57.052Z",
+      "lastOutcomeCode": "completed"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "1719cd1ef5b51e0269b78c4cb8c9308c9c1f7b82fd1c067fc034c060f23863f5",
+      "payload": {},
+      "budgetMs": 9000,
+      "completedAt": "2026-09-12T20:24:57.005Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "cee6ac31df545408e1e822247ac249b3f8182a98a5fe8e448ae3b251e55bdee1",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-09-12T20:24:57.128Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "f5e9cc45-cccd-4828-a08b-5b6f5a324df0",
+        "phase": "terminal",
+        "deadlineAt": "2026-09-12T20:25:07.088Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-09-12T20:24:57.293Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "1f1370c4ac056606059d517e2f106b602d8cbcb04587b3fcc5f3b9f89e649cd0",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-09-12T20:24:57.313Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "b9921155-c6ac-4ab3-b10d-813f95b2361d",
+        "phase": "terminal",
+        "deadlineAt": "2026-09-12T20:25:07.088Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-09-12T20:24:57.487Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "0b3a8b47c28b26d56aca004d4f572b96c118f16819c0d35162418816f9a5420a",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-09-12T20:24:57.510Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "227c62f7-1b5e-49e0-8e38-54845b33af75",
+        "phase": "terminal",
+        "deadlineAt": "2026-09-12T20:25:07.088Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-09-12T20:24:57.671Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "d068ede2655bf89e0c0950e087d0603d7dcf45538e94f20a654d08c6f4841895",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-09-12T20:24:57.691Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "f1d1638f-8645-480c-bbe8-f4672dff420b",
+        "phase": "terminal",
+        "deadlineAt": "2026-09-12T20:25:07.088Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-09-12T20:24:57.842Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "89c0438ff63097ce04beb60efb87292ff68a7af350a0ee331f3de9dbf42d62fc",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-09-12T20:24:57.861Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "61cad6c2-a428-486a-92e6-4b2d409e944e",
+        "phase": "terminal",
+        "deadlineAt": "2026-09-12T20:25:07.088Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-09-12T20:24:58.009Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "31fe8f6e1cf204e27006de511df257326fdd98655122ca437013e8779ffc735b",
+      "payload": {
+        "transcriptPath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+        "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+        "reason": "prompt_input_exit",
+        "input": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "transcript_path": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30.jsonl",
+          "cwd": "/Users/benjamenmateev/dev/whatsapp-mcp",
+          "scratchpad_dir": "/private/tmp/claude-501/-Users-benjamenmateev-dev-whatsapp-mcp/6ae7e2c3-8313-440f-b336-507c909bdd30/scratchpad",
+          "prompt_id": "da8d5381-f6b8-4970-a603-df54bc74db97",
+          "hook_event_name": "SessionEnd",
+          "reason": "prompt_input_exit"
+        },
+        "metrics": {
+          "session_id": "6ae7e2c3-8313-440f-b336-507c909bdd30",
+          "ended_at": "2026-09-12T20:24:57.003Z",
+          "reason": "prompt_input_exit",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-09-12T20:24:58.029Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "2e029653-5250-4db9-a305-1bc269ac703f",
+        "phase": "terminal",
+        "deadlineAt": "2026-09-12T20:25:07.088Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-09-12T20:24:58.183Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "completion": {
+    "completedAt": "2026-09-12T20:24:58.204Z",
+    "terminalDigest": "17fbb4d869e06614ce4f3f4347111f18e5fe7a00b73ac30b9995ebab3582674b",
+    "terminalRevision": 40
+  }
+}

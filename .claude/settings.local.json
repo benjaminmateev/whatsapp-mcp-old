@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go get:*)",
+      "Bash(go doc:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(rtk git:*)",
+      "Bash(rtk git commit -m ':*)",
+      "Bash(rtk go:*)",
+      "Bash(rtk ls:*)",
+      "Bash(rtk grep:*)",
+      "Bash(brew list:*)",
+      "Bash(pyenv versions:*)",
+      "Bash(pyenv which:*)",
+      "Bash(rtk pip:*)",
+      "Bash(pip3 freeze:*)",
+      "Bash(rtk read:*)",
+      "Bash(rtk find:*)",
+      "Bash(rtk wc:*)"
+    ]
+  }
+}

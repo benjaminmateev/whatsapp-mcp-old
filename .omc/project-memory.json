@@ -1,0 +1,355 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1788958701737,
+  "projectRoot": "/Users/benjamenmateev/dev/whatsapp-mcp",
+  "techStack": {
+    "languages": [
+      {
+        "name": "Go",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "go.mod"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "go",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "cmd": {
+      "path": "cmd",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1788958701715,
+      "keyFiles": []
+    },
+    "config": {
+      "path": "config",
+      "purpose": "Configuration files",
+      "fileCount": 1,
+      "lastAccessed": 1788958701718,
+      "keyFiles": [
+        "env.go"
+      ]
+    },
+    "data": {
+      "path": "data",
+      "purpose": "Data files",
+      "fileCount": 1,
+      "lastAccessed": 1788958701719,
+      "keyFiles": [
+        "whatsapp.log"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 0,
+      "lastAccessed": 1788958701720,
+      "keyFiles": []
+    },
+    "mcp": {
+      "path": "mcp",
+      "purpose": null,
+      "fileCount": 5,
+      "lastAccessed": 1788958701721,
+      "keyFiles": [
+        "handlers.go",
+        "prompts.go",
+        "resources.go",
+        "server.go",
+        "tools.go"
+      ]
+    },
+    "paths": {
+      "path": "paths",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1788958701723,
+      "keyFiles": [
+        "paths.go"
+      ]
+    },
+    "storage": {
+      "path": "storage",
+      "purpose": null,
+      "fileCount": 7,
+      "lastAccessed": 1788958701726,
+      "keyFiles": [
+        "chats.go",
+        "db.go",
+        "media.go",
+        "messages.go",
+        "migrator.go"
+      ]
+    },
+    "webhook": {
+      "path": "webhook",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1788958701727,
+      "keyFiles": [
+        "config.go",
+        "delivery.go",
+        "handler.go",
+        "webhook.go"
+      ]
+    },
+    "whatsapp": {
+      "path": "whatsapp",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1788958701727,
+      "keyFiles": [
+        "client.go",
+        "config.go",
+        "handlers.go",
+        "media.go"
+      ]
+    },
+    "storage/migrations": {
+      "path": "storage/migrations",
+      "purpose": "Database migrations",
+      "fileCount": 2,
+      "lastAccessed": 1788958701737,
+      "keyFiles": [
+        "001_initial_schema.sql",
+        "002_add_webhooks.sql"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "",
+      "accessCount": 18,
+      "lastAccessed": 1779040017739,
+      "type": "directory"
+    },
+    {
+      "path": "mcp/handlers.go",
+      "accessCount": 16,
+      "lastAccessed": 1779273743850,
+      "type": "file"
+    },
+    {
+      "path": "mcp/tools.go",
+      "accessCount": 9,
+      "lastAccessed": 1779104459036,
+      "type": "file"
+    },
+    {
+      "path": "whatsapp/media.go",
+      "accessCount": 9,
+      "lastAccessed": 1779273760709,
+      "type": "file"
+    },
+    {
+      "path": "whatsapp/config.go",
+      "accessCount": 9,
+      "lastAccessed": 1779399262512,
+      "type": "file"
+    },
+    {
+      "path": "storage/media.go",
+      "accessCount": 7,
+      "lastAccessed": 1779260603824,
+      "type": "file"
+    },
+    {
+      "path": "mcp/server.go",
+      "accessCount": 6,
+      "lastAccessed": 1779040025871,
+      "type": "file"
+    },
+    {
+      "path": "mcp/resources.go",
+      "accessCount": 5,
+      "lastAccessed": 1778832343555,
+      "type": "file"
+    },
+    {
+      "path": "main.go",
+      "accessCount": 4,
+      "lastAccessed": 1778826608082,
+      "type": "file"
+    },
+    {
+      "path": "whatsapp/client.go",
+      "accessCount": 4,
+      "lastAccessed": 1779260603479,
+      "type": "file"
+    },
+    {
+      "path": "paths/paths.go",
+      "accessCount": 3,
+      "lastAccessed": 1778832336628,
+      "type": "file"
+    },
+    {
+      "path": "webhook/webhook.go",
+      "accessCount": 2,
+      "lastAccessed": 1778793565496,
+      "type": "file"
+    },
+    {
+      "path": "mcp/prompts.go",
+      "accessCount": 2,
+      "lastAccessed": 1778793592877,
+      "type": "file"
+    },
+    {
+      "path": "webhook/handler.go",
+      "accessCount": 2,
+      "lastAccessed": 1778826578749,
+      "type": "file"
+    },
+    {
+      "path": "storage/messages.go",
+      "accessCount": 2,
+      "lastAccessed": 1778826578881,
+      "type": "file"
+    },
+    {
+      "path": "webhook/delivery.go",
+      "accessCount": 2,
+      "lastAccessed": 1778826583496,
+      "type": "file"
+    },
+    {
+      "path": "whatsapp/handlers.go",
+      "accessCount": 2,
+      "lastAccessed": 1778826589404,
+      "type": "file"
+    },
+    {
+      "path": "storage/migrator.go",
+      "accessCount": 2,
+      "lastAccessed": 1778826594171,
+      "type": "file"
+    },
+    {
+      "path": "whatsapp",
+      "accessCount": 2,
+      "lastAccessed": 1778827410727,
+      "type": "directory"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-05-15-media-mcp-tools.md",
+      "accessCount": 2,
+      "lastAccessed": 1779033878237,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1778793433818,
+      "type": "file"
+    },
+    {
+      "path": "config/env.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793564073,
+      "type": "file"
+    },
+    {
+      "path": ".env.example",
+      "accessCount": 1,
+      "lastAccessed": 1778793564595,
+      "type": "file"
+    },
+    {
+      "path": ".env",
+      "accessCount": 1,
+      "lastAccessed": 1778793565046,
+      "type": "file"
+    },
+    {
+      "path": "webhook/config.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793566441,
+      "type": "file"
+    },
+    {
+      "path": "storage/db.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793584448,
+      "type": "file"
+    },
+    {
+      "path": "storage/chats.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793585498,
+      "type": "file"
+    },
+    {
+      "path": "storage/webhooks.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793593383,
+      "type": "file"
+    },
+    {
+      "path": "storage/push_names.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793593825,
+      "type": "file"
+    },
+    {
+      "path": "go.mod",
+      "accessCount": 1,
+      "lastAccessed": 1778793617869,
+      "type": "file"
+    },
+    {
+      "path": "cmd/migrate/main.go",
+      "accessCount": 1,
+      "lastAccessed": 1778793618857,
+      "type": "file"
+    },
+    {
+      "path": "Dockerfile",
+      "accessCount": 1,
+      "lastAccessed": 1778793631369,
+      "type": "file"
+    },
+    {
+      "path": "docker-compose.yml",
+      "accessCount": 1,
+      "lastAccessed": 1778793631863,
+      "type": "file"
+    },
+    {
+      "path": "storage/migrations/001_initial_schema.sql",
+      "accessCount": 1,
+      "lastAccessed": 1778826602887,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

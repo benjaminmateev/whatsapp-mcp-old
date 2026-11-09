@@ -1,0 +1,39 @@
+{
+  "conversations": [
+    {
+      "id": "0fae810d-8fb5-47ba-ba1d-c137e9327b6f",
+      "title": "I am trying to launch the whatsapp mcp in this folder that I cloned from the ...",
+      "description": "Two separate issues here:",
+      "category": "bug",
+      "status": "in-review",
+      "lastMessage": "[...] include videos and documents. This gives you everything without needing to store raw protobufs. What do you think?",
+      "agents": [
+        {
+          "id": "claude-main",
+          "name": "Claude",
+          "avatar": "",
+          "isActive": true
+        }
+      ],
+      "gitBranch": "main",
+      "hasError": false,
+      "isInterrupted": false,
+      "hasQuestion": true,
+      "isRateLimited": false,
+      "lastActivity": {
+        "toolName": "Read",
+        "summary": ".../mcp/resources.go",
+        "outputHint": "76 lines of output",
+        "status": "completed"
+      },
+      "createdAt": "2026-05-14T21:11:37.645Z",
+      "updatedAt": "2026-05-15T06:43:56.355Z",
+      "filePath": "/Users/benjamenmateev/.claude/projects/-Users-benjamenmateev-dev-whatsapp-mcp/0fae810d-8fb5-47ba-ba1d-c137e9327b6f.jsonl",
+      "workspacePath": "/Users/benjamenmateev/dev/whatsapp-mcp",
+      "provider": "claude-code",
+      "shortId": "T-327",
+      "previousStatus": "in-review"
+    }
+  ],
+  "lastUpdated": "2026-05-15T06:52:56.481Z"
+}
