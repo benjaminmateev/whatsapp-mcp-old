@@ -98,3 +98,37 @@ func (m *MCPServer) handleAddGroupParticipants(ctx context.Context, request mcp.
 	}
 	return mcp.NewToolResultText(formatMembers(rs, link)), nil
 }
+
+func (m *MCPServer) registerGroupInfoTool() {
+	m.server.AddTool(
+		mcp.NewTool("get_group_info",
+			mcp.WithDescription("List the current members of a WhatsApp group (phone numbers, admin flag) with their saved names when known."),
+			mcp.WithString("group_jid", mcp.Required(), mcp.Description("group JID (…@g.us)")),
+		),
+		m.handleGetGroupInfo,
+	)
+}
+
+func (m *MCPServer) handleGetGroupInfo(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	g, err := request.RequireString("group_jid")
+	if err != nil {
+		return mcp.NewToolResultError("group_jid parameter is required"), nil
+	}
+	if !m.wa.IsLoggedIn() {
+		return mcp.NewToolResultError("WhatsApp is not connected"), nil
+	}
+	name, members, err := m.wa.GetGroupInfo(ctx, g)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("failed to get group info: %v", err)), nil
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s: %d members\n", name, len(members))
+	for _, mb := range members {
+		admin := ""
+		if mb.IsAdmin {
+			admin = " (admin)"
+		}
+		fmt.Fprintf(&b, "+%s%s\n", strings.TrimPrefix(mb.Phone, "+"), admin)
+	}
+	return mcp.NewToolResultText(b.String()), nil
+}

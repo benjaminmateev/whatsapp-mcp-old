@@ -114,3 +114,34 @@ func (c *Client) AddGroupParticipants(ctx context.Context, groupJID string, part
 	link, _ := c.wa.GetGroupInviteLink(ctx, g, false)
 	return link, mapResults(kept, jids, parts), nil
 }
+
+// GroupMember is one current member of a group.
+type GroupMember struct {
+	Phone   string // phone number digits when known, else the LID user
+	IsAdmin bool
+}
+
+// GetGroupInfo returns the group's name and current members.
+func (c *Client) GetGroupInfo(ctx context.Context, groupJID string) (string, []GroupMember, error) {
+	g, err := types.ParseJID(groupJID)
+	if err != nil {
+		return "", nil, err
+	}
+	info, err := c.wa.GetGroupInfo(ctx, g)
+	if err != nil {
+		return "", nil, err
+	}
+	out := make([]GroupMember, 0, len(info.Participants))
+	for _, p := range info.Participants {
+		ph := p.PhoneNumber.User
+		if ph == "" {
+			if pn, err := c.wa.Store.LIDs.GetPNForLID(ctx, p.JID); err == nil && !pn.IsEmpty() {
+				ph = pn.User
+			} else {
+				ph = p.JID.String()
+			}
+		}
+		out = append(out, GroupMember{Phone: ph, IsAdmin: p.IsAdmin || p.IsSuperAdmin})
+	}
+	return info.Name, out, nil
+}

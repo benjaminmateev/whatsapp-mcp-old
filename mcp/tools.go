@@ -7,6 +7,7 @@ import (
 // registerTools defines all MCP tools available to clients.
 func (m *MCPServer) registerTools() {
 	m.registerGroupTools()
+	m.registerGroupInfoTool()
 	// 1. list all chats
 	m.server.AddTool(
 		mcp.NewTool("list_chats",
