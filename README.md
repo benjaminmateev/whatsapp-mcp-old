@@ -56,7 +56,7 @@ This server implements the full MCP specification with:
 |------|---------|-----------|
 | `list_chats` | Browse conversations | Ordered by recent activity |
 | `get_chat_messages` | Read specific chat | Pagination, sender filtering |
-| `search_messages` | Search across all chats | Pattern matching, wildcards |
+| `search_messages` | Search across all chats | Wildcards; filter by chat, sender, date range; matches file names |
 | `find_chat` | Locate chat by name | Fuzzy search support |
 | `send_message` | Send WhatsApp messages | To any chat or group |
 | `send_image` | Send an image + caption | Local file, uploaded to WhatsApp |
@@ -65,6 +65,26 @@ This server implements the full MCP specification with:
 | `get_my_info` | Get your profile info | JID, name, status, picture |
 | `list_media` | List media in chats | Filter by chat and type |
 | `get_media` | Read a media file | Returns image/blob to the client |
+| `send_reply` | Reply to a specific message | Shows as a quote |
+| `react` | React with an emoji | Empty emoji removes |
+| `edit_message` / `delete_message` | Edit or delete for everyone | Own messages; others' as group admin |
+| `send_poll` | Send a poll | Single or multiple answers |
+| `send_file` | Send video, audio, voice note or document | File on the server's disk |
+| `send_location` / `send_contact` | Share a pin or a contact card | |
+| `mark_read` | Send read receipts | Latest messages in a chat |
+| `set_disappearing_messages` | Disappearing messages | off, 24h, 7d, 90d |
+| `create_group` | Create a group | Optional admins-only; returns invite link for anyone who could not be added |
+| `add_group_participants` | Add members | Per-person result + invite link |
+| `update_group_participants` | Remove / promote / demote | |
+| `update_group_settings` | Name, description, photo, admins-only, locked | Only given fields change |
+| `get_group_info` / `list_groups` | Members of a group / all your groups | |
+| `get_invite_link` / `join_group` / `leave_group` | Invite links, join (with preview), leave | |
+| `search_contacts` | Search your WhatsApp contacts | Finds people without a chat; accent-insensitive |
+| `check_on_whatsapp` | Which numbers have WhatsApp | Before adding to a group |
+| `get_contact_info` | Name, About, profile picture | |
+| `get_presence` | Online now / last seen | Only if the contact shares it; you appear online while it runs |
+| `set_chat_state` | Show typing / recording | |
+| `block_contact` / `set_about` | Block list, your About text | |
 
 #### Prompts
 
