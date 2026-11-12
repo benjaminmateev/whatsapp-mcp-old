@@ -19,6 +19,10 @@ import (
 // eventHandler processes all WhatsApp events from the client.
 func (c *Client) eventHandler(evt any) {
 	switch v := evt.(type) {
+	case *events.Presence:
+		recordPresence(v)
+	case *events.ChatPresence:
+		recordChatPresence(v)
 	case *events.Message:
 		c.handleMessage(v)
 	case *events.HistorySync:

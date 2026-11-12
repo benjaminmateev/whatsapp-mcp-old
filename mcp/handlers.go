@@ -296,7 +296,7 @@ func (m *MCPServer) handleSearchMessages(ctx context.Context, request mcp.CallTo
 	senderJID := request.GetString("from", "")
 
 	// validate: must have either query or from
-	if query == "" && senderJID == "" {
+	if query == "" && senderJID == "" && request.GetString("chat_jid", "") == "" {
 		return mcp.NewToolResultError("must provide either 'query' (text to search) or 'from' (sender JID) or both"), nil
 	}
 
@@ -304,7 +304,18 @@ func (m *MCPServer) handleSearchMessages(ctx context.Context, request mcp.CallTo
 	useGlob := detectPatternType(query)
 
 	// search database
-	messages, err := m.store.SearchMessagesWithNamesFiltered(query, useGlob, senderJID, int(limit))
+	f := storage.SearchFilter{Query: query, UseGlob: useGlob, SenderJID: senderJID, ChatJID: request.GetString("chat_jid", ""), Limit: int(limit)}
+	if s := request.GetString("after", ""); s != "" {
+		if t, err := m.parseTimestamp(s); err == nil {
+			f.After = t
+		}
+	}
+	if s := request.GetString("before", ""); s != "" {
+		if t, err := m.parseTimestamp(s); err == nil {
+			f.Before = t
+		}
+	}
+	messages, err := m.store.SearchMessagesAdvanced(f)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("search failed: %v", err)), nil
 	}

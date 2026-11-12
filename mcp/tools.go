@@ -8,6 +8,7 @@ import (
 func (m *MCPServer) registerTools() {
 	m.registerGroupTools()
 	m.registerGroupInfoTool()
+	m.registerExtraTools()
 	// 1. list all chats
 	m.server.AddTool(
 		mcp.NewTool("list_chats",
@@ -56,6 +57,9 @@ func (m *MCPServer) registerTools() {
 			mcp.WithString("from",
 				mcp.Description("filter by sender JID to find all messages from a specific person across all chats"),
 			),
+			mcp.WithString("chat_jid", mcp.Description("only search this chat (optional)")),
+			mcp.WithString("after", mcp.Description("only messages on or after this date/time, ISO 8601 (optional)")),
+			mcp.WithString("before", mcp.Description("only messages before this date/time, ISO 8601 (optional)")),
 			mcp.WithNumber("limit",
 				mcp.Description("maximum number of results to return (default: 50, max: 200)"),
 			),
