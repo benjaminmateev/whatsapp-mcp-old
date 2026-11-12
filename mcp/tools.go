@@ -9,6 +9,7 @@ func (m *MCPServer) registerTools() {
 	m.registerGroupTools()
 	m.registerGroupInfoTool()
 	m.registerExtraTools()
+	m.registerPairingTool()
 	// 1. list all chats
 	m.server.AddTool(
 		mcp.NewTool("list_chats",

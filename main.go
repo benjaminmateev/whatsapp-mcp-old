@@ -20,7 +20,8 @@
 //
 //	whatsapp-mcp
 //
-// The server runs as an MCP stdio server and communicates via JSON-RPC.
+// By default the server speaks MCP over HTTP; with --stdio (or MCP_TRANSPORT=stdio) it speaks
+// MCP over stdin/stdout, which is how the Claude Desktop extension runs it.
 package main
 
 import (
@@ -53,6 +54,14 @@ import (
 // TODO: move and improve api/mcp endpoints registration
 
 func main() {
+	// stdio mode (Claude Desktop extension): MCP talks over stdin/stdout, so everything else that
+	// prints to stdout (whatsmeow's logger, the terminal QR code) goes to stderr instead.
+	stdio := os.Getenv("MCP_TRANSPORT") == "stdio" || (len(os.Args) > 1 && os.Args[1] == "--stdio")
+	mcpOut := os.Stdout
+	if stdio {
+		os.Stdout = os.Stderr
+	}
+
 	// load .env file
 	if err := godotenv.Load(); err != nil {
 		log.Println("Warning: .env file not found, using environment variables only")
@@ -160,15 +169,25 @@ func main() {
 			log.Fatal("Failed to get QR channel:", err)
 		}
 
-		for evt := range qrChan {
-			if evt.Event == "code" {
-				fmt.Println("\nScan the QR code below:")
-				qrterminal.GenerateHalfBlock(evt.Code, qrterminal.L, os.Stdout)
-				fmt.Println("\nQR Code also saved to qr.png")
-				qrcode.WriteFile(evt.Code, qrcode.Low, 256, paths.QRCodePath)
-			} else {
-				log.Println("QR event:", evt.Event)
+		pair := func() {
+			for evt := range qrChan {
+				if evt.Event == "code" {
+					whatsapp.SetPairingState(evt.Code, "code")
+					fmt.Println("\nScan the QR code below:")
+					qrterminal.GenerateHalfBlock(evt.Code, qrterminal.L, os.Stdout)
+					fmt.Println("\nQR Code also saved to", paths.QRCodePath)
+					qrcode.WriteFile(evt.Code, qrcode.Low, 256, paths.QRCodePath)
+				} else {
+					whatsapp.SetPairingState("", evt.Event)
+					log.Println("QR event:", evt.Event)
+				}
 			}
+		}
+		if stdio {
+			// don't block: Claude needs the MCP server up to show the QR code via link_whatsapp
+			go pair()
+		} else {
+			pair()
 		}
 	} else {
 		log.Println("Already logged in")
@@ -182,6 +201,18 @@ func main() {
 	// initialize MCP server
 	mcpServer := mcp.NewMCPServer(waClient, store, mediaStore, timezone)
 	log.Println("MCP server initialized")
+
+	if stdio {
+		log.Println("Serving MCP over stdio")
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		defer stop()
+		if err := server.NewStdioServer(mcpServer.GetServer()).Listen(ctx, os.Stdin, mcpOut); err != nil && ctx.Err() == nil {
+			log.Printf("stdio server stopped: %v", err)
+		}
+		webhookManager.Stop()
+		waClient.Disconnect()
+		return
+	}
 
 	mux := http.NewServeMux()
 

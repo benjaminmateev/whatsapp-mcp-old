@@ -159,6 +159,19 @@ graph TB
 
 ## 🚀 Quick Start
 
+### Easiest: Claude Desktop extension (no terminal)
+
+1. Download `whatsapp-mcp.mcpb` from the [latest release](https://github.com/benjaminmateev/whatsapp-mcp/releases/latest).
+2. Double-click it (or drag it into Claude Desktop → Settings → Extensions) and click Install.
+3. In a chat, ask Claude to **"link WhatsApp"**. It shows a QR code: on your phone open WhatsApp → Settings → Linked devices → Link a device and scan it.
+
+Your login and messages are stored only on your computer, in the data folder you pick during install (default `~/WhatsApp MCP`). Run only one copy per WhatsApp account at a time.
+
+### Prebuilt downloads
+
+Every release also has ready-made programs for macOS (universal), Windows and Linux. Run with `--stdio` for any MCP client that starts servers itself, or without flags for the HTTP server below. Set `WHATSAPP_MCP_DATA_DIR` to choose where data is stored (default `./data`).
+
+
 ### Prerequisites
 
 - **Go 1.26.0+** (for local setup) or **Docker** (recommended)

@@ -359,10 +359,10 @@ func (c *Client) PreviewOrJoinGroup(ctx context.Context, link string, join bool)
 }
 
 type GroupSummary struct {
-	JID, Name    string
-	Members      int
-	AdminsOnly   bool
-	IAmAdmin     bool
+	JID, Name  string
+	Members    int
+	AdminsOnly bool
+	IAmAdmin   bool
 }
 
 func (c *Client) ListGroups(ctx context.Context) ([]GroupSummary, error) {
