@@ -18,7 +18,7 @@ func TestExtraHelpers(t *testing.T) {
 	if Fold("Nilgün Öz") != "nilgun oz" {
 		t.Errorf("fold: %q", Fold("Nilgün Öz"))
 	}
-	if VCard("Ben", "+4917632139268") != "BEGIN:VCARD\nVERSION:3.0\nFN:Ben\nTEL;type=CELL;waid=4917632139268:+4917632139268\nEND:VCARD" {
+	if VCard("Ben", "+4915112345678") != "BEGIN:VCARD\nVERSION:3.0\nFN:Ben\nTEL;type=CELL;waid=4915112345678:+4915112345678\nEND:VCARD" {
 		t.Error("vcard")
 	}
 }
